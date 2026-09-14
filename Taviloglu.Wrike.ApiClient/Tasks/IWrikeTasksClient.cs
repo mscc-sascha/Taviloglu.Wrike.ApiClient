@@ -48,6 +48,7 @@ namespace Taviloglu.Wrike.ApiClient
         /// <param name="addDescendants">Adds all descendant folders to search scope</param>
         /// <param name="title">Title filter, exact match</param>
         /// <param name="status">Status filter, match with any of specified constants </param>
+        /// <param name="statuses">Status filter, match with any of the specified statuses. Use instead of <paramref name="status"/> to filter on more than one status</param>
         /// <param name="importance">Importance filter, exact match </param>
         /// <param name="startDate">Start date filter, date match or range</param>
         /// <param name="dueDate">Due date filter, date match or range</param>
@@ -70,8 +71,9 @@ namespace Taviloglu.Wrike.ApiClient
         /// <param name="metadata">Task metadata filter</param>
         /// <param name="customField">Custom field filter</param>
         /// <param name="customStatuses">Custom statuses filter</param>
-        /// <param name="fields">optional fields to be included in the response model 
+        /// <param name="fields">optional fields to be included in the response model
         /// Use <see cref="WrikeTask.OptionalFields"/></param>
+        /// <param name="customItemTypes">Custom item type filter, match with any of specified custom item type ids</param>
         /// See <see href="https://developers.wrike.com/documentation/api/methods/query-tasks"/>
         Task<List<WrikeTask>> GetAsync(
             string folderId = null,
@@ -100,7 +102,8 @@ namespace Taviloglu.Wrike.ApiClient
             WrikeCustomFieldData customField = null,
             List<string> customStatuses = null,
             List<string> fields = null,
-            List<string> customItemTypes = null);
+            List<string> customItemTypes = null,
+            List<WrikeTaskStatus> statuses = null);
 
 
         /// <summary>
